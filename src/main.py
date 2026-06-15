@@ -12,6 +12,10 @@ from utils.metrics import setup_metrics
 
 app = FastAPI()
 
+@app.get("/welcome")
+async def welcome():
+    return {"message": "hello world!"}
+
 # Setup Prometheus metrics
 setup_metrics(app)
 
