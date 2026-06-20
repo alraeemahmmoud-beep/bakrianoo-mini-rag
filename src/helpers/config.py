@@ -1,29 +1,17 @@
-from pydantic_settings import BaseSettings
-from pydantic import ConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    model_config = ConfigDict(extra='ignore', env_file='.env')
+    
+    APP_NAME: str
+    APP_VERSION: str
+    OPENAI_API_KEY: str
+    
+    FILE_ALLOWED_TYPES: list
+    FILE_MAX_SIZE: int
+    FILE_DEFAULT_CHUNK_SIZE: int
 
-    # Database settings
-    POSTGRES_USERNAME: str = "user"
-    POSTGRES_PASSWORD: str = "password"
-    POSTGRES_HOST: str = "localhost"
-    POSTGRES_PORT: int = 5432
-    POSTGRES_MAIN_DATABASE: str = "rag_db"
+    class Config:
+        env_file = ".env"
 
-    # LLM settings
-    GENERATION_BACKEND: str = "openai"
-    GENERATION_MODEL_ID: str = "gpt-3.5-turbo"
-    EMBEDDING_BACKEND: str = "openai"
-    EMBEDDING_MODEL_ID: str = "text-embedding-ada-002"
-    EMBEDDING_MODEL_SIZE: int = 1536
-
-    # Vector DB settings
-    VECTOR_DB_BACKEND: str = "qdrant"
-
-    # Language settings
-    PRIMARY_LANG: str = "en"
-    DEFAULT_LANG: str = "en"
-
-def get_settings() -> Settings:
+def get_settings():
     return Settings()
